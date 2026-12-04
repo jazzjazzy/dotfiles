@@ -1,0 +1,10 @@
+
+#!/usr/bin/env bash
+monitor-sensor | while read -r line; do
+  case "$line" in
+    *"left-up"*)    hyprctl dispatch orientation left ;;
+    *"right-up"*)   hyprctl dispatch orientation right ;;
+    *"bottom-up"*)  hyprctl dispatch orientation inverted ;;
+    *"normal"*)     hyprctl dispatch orientation normal ;;
+  esac
+done

@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# SETTINGS
+WALLDIR="$HOME/.local/share/wallpapers" # your images
+STATE="$HOME/.cache/walcycle.index"     # remembers position
+MONITOR="eDP-1,"                        # "," = all monitors; e.g. "DP-1," for single
+RELOAD_WAYBAR="yes"                     # set to "no" to skip
+FADE_STEPS=15                           # Number of fade frames
+FADE_SPEED=0.04                         # Delay between frames (seconds)
+
+# Function to create fade transition
+create_fade_transition() {
+  local current_wall="$1"
+  local new_wall="$2"
+  local temp_dir="/tmp/walcycle_fade"
+
+  mkdir -p "$temp_dir"
+
+  # Get screen resolution for proper scaling
+  local resolution=$(hyprctl monitors | grep -A1 "^Monitor" | grep -o '[0-9]*x[0-9]*' | head -1)
+  [[ -z "$resolution" ]] && resolution="1920x1080"
+
+  echo "Creating fade transition..."
+
+  # Create fade frames
+  for i in $(seq 0 $FADE_STEPS); do
+    local alpha=$(echo "scale=2; ($i * 100) / $FADE_STEPS" | bc -l)
+    local frame="$temp_dir/fade_$(printf "%02d" $i).jpg"
+
+    # Create blended frame
+    convert "$current_wall" "$new_wall" \
+      -resize "${resolution}^" \
+      -gravity center \
+      -extent "$resolution" \
+      -alpha set \
+      \( -clone 1 -alpha transparent -alpha on -channel A -evaluate set "${alpha}%" \) \
+      -delete 1 \
+      -compose over -composite \
+      "$frame"
+
+    # Set as wallpaper
+    hyprctl hyprpaper preload "$frame" >/dev/null 2>&1
+    hyprctl hyprpaper wallpaper ",$frame" >/dev/null 2>&1
+
+    sleep $FADE_SPEED
+
+    # Clean up previous frame
+    [[ $i -gt 0 ]] && rm -f "$temp_dir/fade_$(printf "%02d" $((i - 1))).jpg"
+  done
+
+  # Clean up
+  rm -rf "$temp_dir"
+}
+# 1) make sure hyprpaper is running
+if ! pgrep -x hyprpaper >/dev/null; then
+  hyprpaper &
+  disown
+  # tiny wait so hyprpaper starts listening
+  sleep 0.3
+fi
+
+# 2) collect wallpapers
+mapfile -t files < <(find "$WALLDIR" -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | sort -f)
+((${#files[@]})) || {
+  echo "walcycle: no images in $WALLDIR"
+  exit 1
+}
+
+mkdir -p "$(dirname "$STATE")"
+idx=0
+[[ -f "$STATE" ]] && read -r idx <"$STATE" || true
+idx=$(((idx + 1) % ${#files[@]}))
+printf '%s\n' "$idx" >"$STATE"
+
+WALL="${files[$idx]}"
+
+## 3) switch wallpaper via hyprpaper
+hyprctl hyprpaper wallpaper "${MONITOR}${WALL},cover" >/dev/null 2>&1 || true
+
+# 4) generate/apply color scheme
+wal -i "$WALL"
+
+while [[ ! -r "$HOME/.cache/wal/colors-waybar.css" ]]; do
+  sleep 0.1
+done
+
+# 5) reload Waybar properly
+if [[ "$RELOAD_WAYBAR" == "yes" ]] && pgrep -x waybar >/dev/null; then
+  pkill -USR2 waybar || true
+fi
+
+# optional: desktop notification
+command -v notify-send >/dev/null && notify-send "Wallpaper switched" "$(basename "$WALL")"
