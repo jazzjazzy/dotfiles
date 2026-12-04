@@ -145,8 +145,8 @@ hl.bind(key("B"), exec(browser))
 hl.bind(key("O"), exec("obsidian"))
 hl.bind(key("N"), exec("ghostty -e nvim"))
 hl.bind(key("C"), exec("code"))
-hl.bind(key("F9"), exec("~/bin/dictate.sh start"))
-hl.bind(key("F9"), exec("~/bin/dictate.sh stop"), { release = true })
+hl.bind("F4", exec("~/bin/dictate.sh start"))
+hl.bind("F4", exec("~/bin/dictate.sh stop"), { release = true })
 hl.bind(key("W"), exec("~/bin/walcycle"))
 
 -- AI tooling
