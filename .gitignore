@@ -1,1 +1,6 @@
 .vscode
+# oh-my-zsh manages its own clone at ~/.oh-my-zsh (omz update)
+.oh-my-zsh/
+
+# secrets live outside version control
+.config/shell/secrets.sh

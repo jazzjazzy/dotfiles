@@ -1,0 +1,196 @@
+{
+	"layer": "top",
+  "position": "top",
+	"modules-left": ["custom/launcher","cpu","memory", "disk","temperature","battery", "backlight", "pulseaudio", "custom/nerd-dictation"],
+	"modules-center": ["hyprland/workspaces"],
+	"modules-right": ["custom/window","custom/terminal","river/tags","custom/weather","clock", "tray", "custom/power"],
+
+ "custom/launcher":{
+        "format": "󰣇",
+        "on-click": "rofi -show drun",
+        "tooltip": false,
+        "interval": 0,
+    },
+
+"cpu": {
+       "format": " {}%",
+    },
+
+"memory": {
+        "name":"custom-memory",   
+        "interval": 3,
+        "format": " {used}G",
+    },
+"disk": {
+      "interval": 4,
+      "format": " {percentage_used:2}%",
+      "path": "/home",
+      "tooltip": true
+    },
+    
+"temperature": {
+      "critical-threshold": 80,
+      "thermal-zone": 1,
+      "format": " {temperatureC}°C",
+      "format-critical": " {temperatureC}°C!",
+      "tooltip": true
+    },
+
+"network": {
+      "interface": "enp4s0", 
+      "format-wifi": "  {essid} ({signalStrength}%)",
+      "format-ethernet": "󰛳 {ifname}",
+      "tooltip-format": "{ifname}: {ipaddr}\nStrength: {signalStrength}%",
+      "format-disconnected": "Disconnected ⚠",
+      "interval": 5
+},
+
+"hyprland/workspaces": {
+    "disable-scroll": true,
+    "format": "{name}",
+    "on-click": "hyprctl dispatch workspace {name}",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1",
+    "on-click-right": "hyprctl dispatch workspace r+1",
+    "persistent-workspaces": {
+        "eDP-1": [1, 2, 3, 4, 5, 6],
+        "DVI-I-1": [7, 8, 9, 10, 11, 12],
+        "DVI-I-2": [13, 14, 15, 16, 17, 18]
+    },
+    "active-only": true
+},
+
+"battery": {
+        "interval": 2,
+        "states": {
+            "good": 85,
+            "medium": 65,
+            "low": 30
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-icons": ["󱊡", "󱊢", "󱊣"]
+    },
+
+"backlight": {
+          "format": "󰃠 {}%",
+          "on-scroll-up": "sudo light -A 5",
+          "on-scroll-down": "sudo light -U 5",
+          "tooltip": false,
+	  },
+
+"pulseaudio": {
+		"format": "{icon} {volume}%",
+    "format-bluetooth": "󰂰 {volume}%",
+		"format-muted": "󰖁  0%",
+    "states": {
+      "muted": 0
+    },
+		"on-click":"pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5% && pactl set-sink-volume @DEFAULT_SINK@ 100%",
+    "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%",
+		"format-icons": {
+			"default": ["󰕿", "󰖀", "󰕾"]
+		}
+	},
+
+"custom/nerd-dictation": {
+    "exec": "~/.config/waybar/scripts/nerd-dictation.sh",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "on-click": "nerd-dictation begin --simulate-input-tool=WTYPE --quiet --initial-silence-timeout",
+    "on-click-right": "nerd-dictation end"
+},
+
+"custom/window": {
+    "exec": "~/.config/waybar/scripts/window-title.sh",
+    "interval": 1
+
+},
+"custom/network": {
+    "exec": "~/.config/waybar/scripts/network_status.sh",
+    "interval": 5,
+    "return-type": "json",
+    "tooltip": true
+},
+"custom/weather": {
+  "tooltip": true,
+  "format": "{}",
+  "interval": 3600,
+  "exec": "~/.config/waybar/scripts/waybar-wttr.py",
+  "return-type": "json"
+},
+
+"custom/temperature": {
+  "tooltip": true,
+  "format": " {}",
+  "interval": 30,
+  "exec": "cpu"
+},
+
+"custom/terminal": {
+    "format": "󰆍",
+    "tooltip": false,
+    "on-click": "ghostty",
+    "interval": 0
+},
+
+"river/tags": {
+     "num-tags": 4
+  },
+
+"clock": {
+  "format": " {:%I:%M %p  %b, %d %a}",
+  "tooltip-format": "<tt><small>{calendar}</small></tt>",
+  "timezone": "Australia/Melbourne",
+  "calendar": {
+    "mode": "month",
+    "mode-mon-col": 3,
+    "weeks-pos": "right",
+    "on-scroll": 1,
+    "on-click": "mode",
+    "format": {
+      "months": "<span color='#ffead3'><b>{}</b></span>",
+      "days": "<span color='#ecc6d9'><b>{}</b></span>",
+      "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+      "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+      "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+    },
+  },
+  "actions":  {
+    "on-click": "mode",
+  },
+},
+
+
+"tray":{
+		"icon-size":25,
+		"spacing": 15
+	},
+
+"bluetooth": {
+    "format": " {status}",
+    "format-on": "",
+    "format-off": "󰂲",
+    "format-connected": " {device_alias}",
+    "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+    "tooltip-format-off": "{status}",
+    "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+    "max-length": 15,
+    "on-click": "bash ~/.config/hypr/scripts/toggle_bluetooth"
+  },
+
+
+"custom/power":{
+        "format": "⏻ ",
+        "tooltip": false,
+        "on-click" : "wlogout"
+    },
+}
+
+# vim: set filetype=cfg :

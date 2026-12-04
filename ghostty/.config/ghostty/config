@@ -1,0 +1,115 @@
+# This is the configuration file for Ghostty.
+#
+# This template file has been automatically created at the following
+# path since Ghostty couldn't find any existing config files on your system:
+#
+#   /home/jason/.config/ghostty/config
+#
+# The template does not set any default options, since Ghostty ships
+# with sensible defaults for all options. Users should only need to set
+# options that they want to change from the default.
+#
+# Run `ghostty +show-config --default --docs` to view a list of
+# all available config options and their default values.
+#
+# Additionally, each config option is also explained in detail
+# on Ghostty's website, at https://ghostty.org/docs/config.
+
+# Config syntax crash course
+# ==========================
+# # The config file consists of simple key-value pairs,
+# # separated by equals signs.
+# font-family = Iosevka
+# window-padding-x = 2
+#
+# # Spacing around the equals sign does not matter.
+# # All of these are identical:
+# key=value
+# key= value
+# key =value
+# key = value
+#
+# # Any line beginning with a # is a comment. It's not possible to put
+# # a comment after a config option, since it would be interpreted as a
+# # part of the value. For example, this will have a value of "#123abc":
+# background = #123abc
+#
+# # Empty values are used to reset config keys to default.
+# key =
+#
+# # Some config options have unique syntaxes for their value,
+# # which is explained in the docs for that config option.
+# # Just for example:
+# resize-overlay-duration = 4s 200ms
+keybind = shift+enter=text:\n
+font-family = FiraCode Nerd Font
+#font-family = Iosevka Nerd Font
+# font-family = SFMono Nerd Font 
+font-size = 10 
+# theme = gruber-darker
+shell-integration-features = no-cursor,sudo,no-title
+cursor-style = block
+adjust-cell-height = 50%
+background-opacity = 0.75
+background-blur = 50
+
+mouse-hide-while-typing = true
+mouse-scroll-multiplier = 2
+
+window-padding-balance = true 
+window-save-state = always
+background = 1C2021
+# foreground = d4be98
+
+# keybindings
+keybind = ctrl+shift+r=reload_config
+
+###### removed confilcting binds ########
+#keybind = ctrl+x=close_surface
+#keybind = ctrl+t=toggle_tab_overview
+#keybind = ctrl+n=new_window
+#keybind = ctrl+c=new_tab
+#########################################
+#
+# tabs 
+keybind = ctrl+shift+l=next_tab
+keybind = ctrl+shift+h=previous_tab
+keybind = ctrl+comma=move_tab:-1
+keybind = ctrl+period=move_tab:1
+
+# quick tab switch
+keybind = ctrl+1=goto_tab:1
+keybind = ctrl+2=goto_tab:2
+keybind = ctrl+3=goto_tab:3
+keybind = ctrl+4=goto_tab:4
+keybind = ctrl+5=goto_tab:5
+keybind = ctrl+6=goto_tab:6
+keybind = ctrl+7=goto_tab:7
+keybind = ctrl+8=goto_tab:8
+keybind = ctrl+9=goto_tab:9
+
+# scroll keybindings
+keybind = ctrl+shift+g=scroll_to_top
+keybind = ctrl+shift+b=scroll_to_bottom
+keybind = shift+up=scroll_page_up
+keybind = shift+down=scroll_page_down
+keybind = ctrl+shift+up=scroll_page_fractional:-0.25
+keybind = ctrl+shift+down=scroll_page_fractional:0.25
+keybind = alt+up=scroll_page_lines:-1
+keybind = alt+down=scroll_page_lines:1
+
+# split
+keybind = ctrl+\=new_split:right
+keybind = ctrl+-=new_split:down
+
+keybind = ctrl+j=goto_split:bottom
+keybind = ctrl+k=goto_split:top
+keybind = ctrl+h=goto_split:left
+keybind = ctrl+l=goto_split:right
+
+keybind = ctrl+z=toggle_split_zoom
+
+keybind = ctrl+e=equalize_splits
+
+# other
+copy-on-select = clipboard
