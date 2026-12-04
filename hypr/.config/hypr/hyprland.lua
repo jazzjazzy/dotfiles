@@ -151,7 +151,12 @@ hl.bind("F4", exec("~/bin/dictate.sh stop"), { release = true })
 -- voicebox-speak (OD-marketplace plugin). Its own `bind-key` only supports
 -- Cinnamon (org.cinnamon.desktop.keybindings), so the keys are bound here.
 -- NOTE: these are unmodified keys, so apps never see F5-F8 (e.g. browser reload).
-local voicebox = home .. "/Workspace/od-marketplace/plugins/voicebox/scripts"
+-- Points at the plugin's STABLE copy (made by `remote.py sync`), not the
+-- marketplace clone, so moving or updating ~/Workspace/od-marketplace cannot
+-- break these keys. Refresh it after a plugin update with:
+--   python3 ~/Workspace/od-marketplace/plugins/voicebox/scripts/remote.py \
+--     sync ~/Workspace/od-marketplace/plugins/voicebox/scripts -v
+local voicebox = home .. "/.local/share/voicebox-speak"
 hl.bind("F5", exec(voicebox .. "/stop.sh"))          -- stop the whole reply
 hl.bind("F6", exec(voicebox .. "/skip.sh"))          -- skip current paragraph
 hl.bind("F7", exec(voicebox .. "/voicebox-replay"))  -- replay latest reply
