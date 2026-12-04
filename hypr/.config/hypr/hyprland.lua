@@ -147,6 +147,15 @@ hl.bind(key("N"), exec("ghostty -e nvim"))
 hl.bind(key("C"), exec("code"))
 hl.bind("F4", exec("~/bin/dictate.sh start"))
 hl.bind("F4", exec("~/bin/dictate.sh stop"), { release = true })
+
+-- voicebox-speak (OD-marketplace plugin). Its own `bind-key` only supports
+-- Cinnamon (org.cinnamon.desktop.keybindings), so the keys are bound here.
+-- NOTE: these are unmodified keys, so apps never see F5-F8 (e.g. browser reload).
+local voicebox = home .. "/Workspace/od-marketplace/plugins/voicebox/scripts"
+hl.bind("F5", exec(voicebox .. "/stop.sh"))          -- stop the whole reply
+hl.bind("F6", exec(voicebox .. "/skip.sh"))          -- skip current paragraph
+hl.bind("F7", exec(voicebox .. "/voicebox-replay"))  -- replay latest reply
+hl.bind("F8", exec(voicebox .. "/view-next.sh"))     -- cycle now-playing view
 hl.bind(key("W"), exec("~/bin/walcycle"))
 
 -- AI tooling
